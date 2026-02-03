@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💕</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#ff9ec4,#ffd6e7);
+    overflow:hidden;
+}
+
+/* Main Card */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(255,105,180,0.3);
+    position:relative;
+}
+
+.tulips{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+h1{
+    color:#ff3d7a;
+}
+
+/* Buttons */
+button{
+    padding:14px 26px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff3d7a;
+    color:white;
+}
+
+#no{
+    background:#eee;
+    position:absolute;
+}
+
+/* Envelope */
+.envelope-wrapper{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    transition:.4s;
+    z-index:20;
+}
+
+.envelope-wrapper.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.envelope{
+    width:320px;
+    height:200px;
+    background:#ff8fb1;
+    position:relative;
+    border-radius:10px;
+}
+
+/* flap */
+.flap{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-bottom:100px solid #ff6f9f;
+    top:-100px;
+    transform-origin:bottom;
+    transition:1s;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* LOVE LETTER */
+.letter{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    width:320px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    transition:.4s;
+    z-index:30;
+}
+
+.letter.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.letter h2{
+    color:#ff3d7a;
+}
+
+.letter p{
+    color:#444;
+    line-height:1.6;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="tulips">🌷🌷🌷</div>
+    <h1>Will you be my Valentine? 🥺💖</h1>
+
+    <button id="yes">YES 💕</button>
+    <button id="no">NO</button>
+</div>
+
+
+<!-- Envelope -->
+<div class="envelope-wrapper" id="envWrap">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+    </div>
+</div>
+
+
+<!-- LOVE LETTER -->
+<div class="letter" id="letter">
+    <h2>To My Love 💌</h2>
+
+    <p>
+        From the moment you came into my life,  
+        everything became brighter and happier.
+        <br><br>
+        Your smile is my favorite thing in the world,
+        and being with you is my safest place.
+        <br><br>
+        I don’t just want you for Valentine’s…  
+        I want you for every day, every laugh,  
+        and every memory we haven’t made yet.
+        <br><br>
+        Thank you for being you. ❤️  
+        I love you so much, bab.
+    </p>
+</div>
+
+<script>
+
+// runaway NO button
+const noBtn = document.getElementById("no");
+
+function moveButton(){
+    const container = document.querySelector(".container");
+    const rect = container.getBoundingClientRect();
+
+    const x = Math.random() * (rect.width - 100);
+    const y = Math.random() * (rect.height - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+
+// YES → show envelope → open → show letter
+document.getElementById("yes").onclick = () =>{
+
+    const wrap = document.getElementById("envWrap");
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    wrap.classList.add("show");
+
+    setTimeout(()=>{
+        envelope.classList.add("open");
+    },800);
+
+    setTimeout(()=>{
+        wrap.style.display="none";
+        letter.classList.add("show");
+    },1800);
+};
+
+
+// floating hearts
+function heart(){
+    const h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+
+setInterval(heart,300);
+
+</script>
+
+</body>
+</html>
